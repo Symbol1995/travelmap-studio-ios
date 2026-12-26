@@ -1,0 +1,11 @@
+TravelMap Studio is an on-device travel video creator for iPhone. It requires no account, login, subscription, ads, or network connection for the bundled demo, manual place editing and local video rendering. The system Photos picker may obtain selected originals through iCloud.
+
+To review without using personal photos:
+1. Launch the app. Tap Explore a sample trip on the home screen (on a fresh install).
+2. The fictional Europe sample has four mapped stops: Paris, Lyon, Milan and Venice. Play the route preview. Change the style and export format/duration. You may edit or reorder stops.
+3. Tap Export HD video, read the review warning, and choose Continue to preview.
+4. Tap Render HD MP4. Wait for on-device encoding; play the exported video. Tap Share MP4 to bring up the native share sheet. The video is intentionally silent.
+5. For photo import, create a trip, tap Add photos, choose a photo via the system picker, and edit its place if GPS metadata is unavailable. At least two mapped stops are required to export. The app does not access the full library or collect data through its own servers.
+6. Saved trips can be removed via the trip context menu on the home screen. Original Photos library images are not deleted.
+
+The map is schematic and connects selected places with approximate straight segments, not turn-by-turn navigation or live location tracking. The optional endpoint rounding is not anonymization. Map source: Natural Earth public-domain data.

@@ -1,0 +1,59 @@
+{
+  "bundleID": "app.travelmap.studio",
+  "SKU": "TRAVELMAP-STUDIO-IOS-001",
+  "version": "1.0",
+  "build": "1",
+  "minimumOS": "17.0",
+  "primaryLocale": "en-US",
+  "primaryCategory": "Photo & Video",
+  "secondaryCategory": "Travel",
+  "pricingRecommendation": "Free; confirm with owner",
+  "releaseRecommendation": "Manual after approval",
+  "privacyURLProposed": "https://symbol1995.github.io/travelmap-studio/privacy/",
+  "supportURLProposed": "https://symbol1995.github.io/travelmap-studio/support/",
+  "urlsVerifiedLive": false,
+  "localizations": {
+    "en-US": {
+      "name": "TravelMap Studio: Trip Video",
+      "subtitle": "Animated Routes & Memories",
+      "keywords": "vacation,photo,journey,roadtrip,holiday,recap,animation,route,map,creator,reel,itinerary",
+      "promotionalText": "Turn your favorite places and photos into an animated travel map. Choose a style, preview your journey and export a shareable HD video.",
+      "description": "Tell your travel story with an animated map. TravelMap Studio transforms the places and photos you choose into a short video of your journey.\n\nMAKE YOUR JOURNEY MOVE\n• Add places manually or import selected photos. Use available photo location and date metadata, then edit your stops.\n• Reorder your stops and preview the route before exporting.\n• Choose Midnight, Postcard or Sunset and select a 10, 15, 20 or 30-second duration.\n• Export a silent HD MP4 in vertical, landscape or square format, ready to save or share.\n\nLOCAL BY DESIGN\nCreate and store trips on your iPhone without an account. The app uses an offline schematic map and processes chosen photos locally. Review photos and places before sharing. The system photo picker may retrieve originals from iCloud. No live location tracking or navigation.\n\nStart with the included fictional European trip or build your own travel memory.",
+      "screenshotCaptions": [
+        "Turn your travels into a story",
+        "Add your favorite places",
+        "Make the map your own",
+        "Choose the perfect format",
+        "Preview, export and share"
+      ]
+    },
+    "de-DE": {
+      "name": "TravelMap Studio: Reisevideo",
+      "subtitle": "Animierte Routen & Erlebnisse",
+      "keywords": "urlaub,reisekarte,rückblick,foto,roadtrip,animation,strecke,erinnerung,karte,teilen",
+      "promotionalText": "Mach aus deinen Lieblingsorten und Fotos eine animierte Reisekarte. Wähle einen Stil und exportiere dein Reisevideo in HD.",
+      "description": "Erzähle deine Reise mit einer animierten Karte. TravelMap Studio macht aus ausgewählten Orten und Fotos ein kurzes Reisevideo.\n\nDEINE REISE IN BEWEGUNG\n• Füge Orte manuell hinzu oder importiere ausgewählte Fotos. Nutze verfügbare Orts- und Datumsinformationen der Fotos und bearbeite deine Stopps.\n• Sortiere deine Stopps und sieh dir die Route vor dem Export an.\n• Wähle Midnight, Postcard oder Sunset und eine Dauer von 10, 15, 20 oder 30 Sekunden.\n• Exportiere ein stummes HD-MP4 im Hochformat, Querformat oder Quadrat zum Speichern oder Teilen.\n\nLOKAL AUF DEINEM IPHONE\nErstelle und speichere Reisen ohne Konto. Die App nutzt eine schematische Offline-Karte und verarbeitet ausgewählte Fotos lokal. Prüfe Fotos und Orte vor dem Teilen. Die System-Fotoauswahl kann Originale aus iCloud laden. Kein Live-Standorttracking und keine Navigation.\n\nStarte mit der fiktiven Beispielreise durch Europa oder gestalte deine eigene Reiseerinnerung.",
+      "screenshotCaptions": [
+        "Deine Reise als Geschichte",
+        "Füge deine Lieblingsorte hinzu",
+        "Gestalte deine eigene Karte",
+        "Wähle das passende Format",
+        "Vorschau, Export und Teilen"
+      ]
+    },
+    "ar-SA": {
+      "name": "TravelMap Studio: فيديو سفر",
+      "subtitle": "خرائط رحلات متحركة",
+      "keywords": "رحلة,سياحة,ذكريات,صور,عطلة,مسار,خريطة,فيديو,مونتاج",
+      "promotionalText": "حوّل صورك وأماكنك المفضلة إلى خريطة رحلة متحركة. اختر النمط وعاين رحلتك وصدّر فيديو بجودة عالية.",
+      "description": "احكِ قصة سفرك بخريطة متحركة. يحوّل TravelMap Studio الأماكن والصور التي تختارها إلى فيديو قصير لرحلتك.\n\nاجعل رحلتك تنبض بالحركة\n• أضف الأماكن يدوياً أو استورد الصور المحددة. استخدم بيانات الموقع والتاريخ المتاحة في الصور وعدّل محطاتك.\n• أعد ترتيب المحطات وعاين المسار قبل التصدير.\n• اختر أحد الأنماط الثلاثة Midnight أو Postcard أو Sunset وحدد مدة 10 أو 15 أو 20 أو 30 ثانية.\n• صدّر فيديو MP4 صامتاً بجودة عالية، عمودياً أو أفقياً أو مربعاً، للحفظ أو المشاركة.\n\nعلى جهازك مباشرة\nأنشئ رحلاتك واحفظها على iPhone دون حساب. يستخدم التطبيق خريطة تخطيطية دون اتصال ويعالج الصور المختارة محلياً. راجع الصور والأماكن قبل المشاركة. قد يجلب منتقي الصور في النظام النسخ الأصلية من iCloud. لا يتتبع التطبيق موقعك مباشرة ولا يوفر الملاحة.\n\nابدأ بالرحلة الأوروبية الخيالية المضمّنة أو أنشئ ذكرى رحلتك الخاصة.",
+      "screenshotCaptions": [
+        "حوّل رحلتك إلى قصة",
+        "أضف أماكنك المفضلة",
+        "صمّم خريطتك بطريقتك",
+        "اختر التنسيق المناسب",
+        "عاين وصدّر وشارك"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.DS_Store
+*.xcodeproj
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+DerivedDataRelease/
+*.xcresult
+screenshots/
+raw_attachments/
+devices.json
+*.ipa
+*.mobileprovision
+*.p12
+*.p8
