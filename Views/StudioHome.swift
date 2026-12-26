@@ -122,9 +122,10 @@ struct StudioHome: View {
         ZStack(alignment: .topLeading) {
             RoundedRectangle(cornerRadius: 30).fill(Color(red: 0.07, green: 0.17, blue: 0.23))
             RouteIllustration()
-                .frame(height: 180)
-                .opacity(0.55)
-                .padding(.top, 85)
+                .frame(height: 120)
+                .opacity(0.45)
+                .padding(.top, 150)
+                .padding(.horizontal, 150)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 13) {
                 Label("YOUR JOURNEY. YOUR STORY.", systemImage: "sparkles")

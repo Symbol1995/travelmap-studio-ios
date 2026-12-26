@@ -32,6 +32,7 @@ struct TripEditor: View {
                     .listRowBackground(Color.clear)
                 TextField("Trip title", text: $trip.title)
                     .font(.headline)
+                    .accessibilityIdentifier("tripTitleField")
                     .onChange(of: trip.title) { _, value in
                         if value.count > 70 { trip.title = String(value.prefix(70)) }
                     }
