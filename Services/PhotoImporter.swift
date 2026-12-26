@@ -2,6 +2,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 import PhotosUI
+import SwiftUI
 import UIKit
 
 enum ImportError: LocalizedError {
