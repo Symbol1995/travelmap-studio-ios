@@ -48,7 +48,8 @@ final class ScreenshotUITests: XCTestCase {
         XCTAssertTrue(exportButton.exists && exportButton.isHittable, "Export button not reachable")
         exportButton.tap()
 
-        let cont = app.buttons["continueToPreviewButton"]
+        // A confirmation dialog exposes the action both in the sheet and in its accessibility container.
+        let cont = app.buttons.matching(identifier: "continueToPreviewButton").firstMatch
         if cont.waitForExistence(timeout: 8) {
             cont.tap()
         } else {
