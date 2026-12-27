@@ -120,6 +120,7 @@ jobs:
         if: always()
         run: |
           set -uo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check pillow || python3 -m pip install --quiet --disable-pip-version-check --user pillow || python3 -m pip install --quiet --disable-pip-version-check --break-system-packages pillow
           mkdir -p screenshots raw_attachments
           if [ -d Screenshots.xcresult ]; then
             xcrun xcresulttool export attachments --path Screenshots.xcresult --output-path raw_attachments || \

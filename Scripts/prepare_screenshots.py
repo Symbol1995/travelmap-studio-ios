@@ -37,7 +37,7 @@ for path in sorted(glob.glob(os.path.join(src, "*"))):
     m = re.search(r"(en|de|ar)_0\d_[a-z_]+", label) or re.search(r"(en|de|ar)_0\d_[a-z_]+", fn)
     if not m:
         continue
-    name = m.group(0)
+    name = m.group(0).rstrip("_")
     try:
         im = Image.open(path)
     except Exception as e:
@@ -64,3 +64,8 @@ for path in sorted(glob.glob(os.path.join(src, "*"))):
 for r in sorted(report):
     print(r)
 print("screenshots:", len(report))
+expected = {f"{l}_0{i}_{n}" for l in ("en", "de", "ar") for i, n in enumerate(["home", "editor", "style_format", "stops", "export"], 1)}
+missing = sorted(expected - {r[0] for r in report})
+if missing:
+    print("missing screenshots:", ", ".join(missing))
+    sys.exit(1)
