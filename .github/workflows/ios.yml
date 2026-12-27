@@ -263,6 +263,9 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$APP/Info.plist"
+          FAMILY=$(/usr/libexec/PlistBuddy -c "Print UIDeviceFamily" "$APP/Info.plist" | tr -dc '0-9')
+          echo "UIDeviceFamily $FAMILY"
+          test "$FAMILY" = "1" || { echo "::error::Expected iPhone-only UIDeviceFamily [1], got $FAMILY"; exit 1; }
           codesign -dv "$APP" 2>&1 | head -5
 
       - uses: actions/upload-artifact@v4
