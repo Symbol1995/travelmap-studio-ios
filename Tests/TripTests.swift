@@ -33,4 +33,20 @@ final class TripTests: XCTestCase {
         XCTAssertEqual(restored, trip)
         XCTAssertEqual(restored.mappedStops.count, 4)
     }
+    func testProFeatureGating() {
+        XCTAssertFalse(StudioTheme.midnight.isProOnly)
+        XCTAssertTrue(StudioTheme.postcard.isProOnly)
+        XCTAssertTrue(StudioTheme.sunset.isProOnly)
+        XCTAssertFalse(StudioFormat.vertical.isProOnly)
+        XCTAssertTrue(StudioFormat.landscape.isProOnly)
+        XCTAssertTrue(StudioFormat.square.isProOnly)
+        XCTAssertFalse(Trip.isProDuration(10))
+        XCTAssertFalse(Trip.isProDuration(15))
+        XCTAssertTrue(Trip.isProDuration(20))
+        XCTAssertTrue(Trip.isProDuration(30))
+        let demo = Trip.demo
+        XCTAssertFalse(demo.theme.isProOnly)
+        XCTAssertFalse(demo.format.isProOnly)
+        XCTAssertFalse(Trip.isProDuration(demo.duration))
+    }
 }

@@ -36,7 +36,7 @@ for key, value in strings.items():
         if lang not in locs:
             errors.append(f"missing {lang} for {key!r}")
 
-for banned in ("GoogleMobileAds", "StoreKit", "AdSupport", "AppTrackingTransparency"):
+for banned in ("GoogleMobileAds", "AdSupport", "AppTrackingTransparency"):
     for base, _, files in os.walk(root):
         if "/.git" in base: continue
         for f in files:

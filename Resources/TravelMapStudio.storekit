@@ -1,0 +1,109 @@
+{
+  "identifier": "20261228",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6852587871",
+    "_developerTeamID": "K78A7UNL64",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "DEU",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "travelmap-pro-group",
+      "localizations": [
+        {
+          "locale": "en_US",
+          "name": "TravelMap Studio Pro",
+          "description": "All map styles, durations and HD formats"
+        },
+        {
+          "locale": "de_DE",
+          "name": "TravelMap Studio Pro",
+          "description": "Alle Kartenstile, Dauern und HD-Formate"
+        },
+        {
+          "locale": "ar",
+          "name": "TravelMap Studio Pro",
+          "description": "جميع أنماط الخرائط والمدد وتنسيقات HD"
+        }
+      ],
+      "name": "TravelMap Studio Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "24.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "travelmap_pro_yearly_test",
+          "introductoryOffer": {
+            "internalID": "travelmap_yearly_trial",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W",
+            "numberOfPeriods": 1
+          },
+          "localizations": [
+            {
+              "locale": "en_US",
+              "displayName": "TravelMap Studio Pro Yearly",
+              "description": "All styles, 20s/30s durations, wide & square HD export"
+            },
+            {
+              "locale": "de_DE",
+              "displayName": "TravelMap Studio Pro Jährlich",
+              "description": "Alle Stile, 20/30 s Dauer, 16:9 & 1:1 HD-Export"
+            },
+            {
+              "locale": "ar",
+              "displayName": "TravelMap Studio Pro سنوي",
+              "description": "جميع الأنماط ومدد 20/30 ثانية وتصدير 16:9 و1:1"
+            }
+          ],
+          "productID": "travelmap_pro_yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "TravelMap Studio Pro Yearly",
+          "subscriptionGroupID": "travelmap-pro-group",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "travelmap_pro_monthly_test",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "locale": "en_US",
+              "displayName": "TravelMap Studio Pro Monthly",
+              "description": "All styles, 20s/30s durations, wide & square HD export"
+            },
+            {
+              "locale": "de_DE",
+              "displayName": "TravelMap Studio Pro Monatlich",
+              "description": "Alle Stile, 20/30 s Dauer, 16:9 & 1:1 HD-Export"
+            },
+            {
+              "locale": "ar",
+              "displayName": "TravelMap Studio Pro شهري",
+              "description": "جميع الأنماط ومدد 20/30 ثانية وتصدير 16:9 و1:1"
+            }
+          ],
+          "productID": "travelmap_pro_monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "TravelMap Studio Pro Monthly",
+          "subscriptionGroupID": "travelmap-pro-group",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

@@ -11,6 +11,7 @@ private struct StopSheet: Identifiable {
 @MainActor
 struct TripEditor: View {
     @EnvironmentObject private var store: StudioStore
+    @EnvironmentObject private var subscriptions: SubscriptionManager
     @Environment(\.dismiss) private var dismiss
     @State var trip: Trip
     @State private var pickedPhotos: [PhotosPickerItem] = []
@@ -19,6 +20,7 @@ struct TripEditor: View {
     @State private var stopSheet: StopSheet?
     @State private var confirmingExport = false
     @State private var exportPreview = false
+    @State private var showingPaywall = false
 
     private var isValidForExport: Bool { trip.mappedStops.count >= 2 && !importInProgress }
     private var allMapped: Bool { trip.stops.count == trip.mappedStops.count }
@@ -44,14 +46,68 @@ struct TripEditor: View {
                 .font(.subheadline).foregroundStyle(.secondary)
             } header: { Text("Preview") }
             Section {
-                Picker("Style", selection: $trip.theme) {
-                    ForEach(StudioTheme.allCases) { theme in Text(theme.title).tag(theme) }
+                Picker("Style", selection: Binding(
+                    get: { trip.theme },
+                    set: { next in
+                        if subscriptions.canUse(theme: next) {
+                            trip.theme = next
+                        } else {
+                            showingPaywall = true
+                        }
+                    }
+                )) {
+                    ForEach(StudioTheme.allCases) { theme in
+                        if theme.isProOnly && !subscriptions.isPro {
+                            Label(theme.title, systemImage: "lock.fill").tag(theme)
+                        } else {
+                            Text(theme.title).tag(theme)
+                        }
+                    }
                 }
-                Picker("Export format", selection: $trip.format) {
-                    ForEach(StudioFormat.allCases) { format in Text(format.title).tag(format) }
+                Picker("Export format", selection: Binding(
+                    get: { trip.format },
+                    set: { next in
+                        if subscriptions.canUse(format: next) {
+                            trip.format = next
+                        } else {
+                            showingPaywall = true
+                        }
+                    }
+                )) {
+                    ForEach(StudioFormat.allCases) { format in
+                        if format.isProOnly && !subscriptions.isPro {
+                            Label(format.title, systemImage: "lock.fill").tag(format)
+                        } else {
+                            Text(format.title).tag(format)
+                        }
+                    }
                 }
-                Picker("Duration", selection: $trip.duration) {
-                    ForEach([10, 15, 20, 30], id: \.self) { Text("\($0) s").tag($0) }
+                Picker("Duration", selection: Binding(
+                    get: { trip.duration },
+                    set: { next in
+                        if subscriptions.canUse(duration: next) {
+                            trip.duration = next
+                        } else {
+                            showingPaywall = true
+                        }
+                    }
+                )) {
+                    ForEach([10, 15, 20, 30], id: \.self) { seconds in
+                        if Trip.isProDuration(seconds) && !subscriptions.isPro {
+                            Label("\(seconds) s", systemImage: "lock.fill").tag(seconds)
+                        } else {
+                            Text("\(seconds) s").tag(seconds)
+                        }
+                    }
+                }
+                if !subscriptions.isPro {
+                    Button {
+                        showingPaywall = true
+                    } label: {
+                        Label("Unlock Pro styles, durations & formats", systemImage: "sparkles")
+                            .font(.subheadline.weight(.medium))
+                    }
+                    .accessibilityIdentifier("editorProButton")
                 }
                 Toggle("Approximate first and last locations", isOn: $trip.coarseEndpoints)
                 Text("Rounding endpoints reduces map precision. Names and photos may still reveal places; review before sharing.")
@@ -120,7 +176,11 @@ struct TripEditor: View {
             } header: { Text("Route stops") }
             Section {
                 Button {
-                    confirmingExport = true
+                    if subscriptions.requiresPro(for: trip) {
+                        showingPaywall = true
+                    } else {
+                        confirmingExport = true
+                    }
                 } label: {
                     Label("Export HD video", systemImage: "film")
                         .frame(maxWidth: .infinity)
@@ -165,6 +225,9 @@ struct TripEditor: View {
         }
         .sheet(isPresented: $exportPreview) {
             NavigationStack { ExportView(trip: trip) }
+        }
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView()
         }
         .alert("Storage error", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
             Button("OK") { store.errorMessage = nil }

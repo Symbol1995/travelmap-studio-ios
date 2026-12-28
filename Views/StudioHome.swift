@@ -3,9 +3,11 @@ import SwiftUI
 @MainActor
 struct StudioHome: View {
     @EnvironmentObject private var store: StudioStore
+    @EnvironmentObject private var subscriptions: SubscriptionManager
     @State private var activeTrip: Trip?
     @State private var toDelete: Trip?
     @State private var showingAbout = false
+    @State private var showingPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -88,6 +90,13 @@ struct StudioHome: View {
             .navigationTitle("TravelMap Studio")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showingPaywall = true } label: {
+                        Label(subscriptions.isPro ? "Pro" : "Go Pro", systemImage: "sparkles")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .accessibilityIdentifier("proButton")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showingAbout = true } label: {
                         Image(systemName: "gearshape")
@@ -97,6 +106,7 @@ struct StudioHome: View {
                 }
             }
             .sheet(isPresented: $showingAbout) { AboutView() }
+            .sheet(isPresented: $showingPaywall) { PaywallView() }
             .sheet(item: $activeTrip) { trip in
                 NavigationStack {
                     TripEditor(trip: trip)

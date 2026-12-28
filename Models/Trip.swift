@@ -43,6 +43,9 @@ enum StudioTheme: String, Codable, CaseIterable, Identifiable, Sendable {
         case .sunset: String(localized: "Sunset")
         }
     }
+    var isProOnly: Bool {
+        self != .midnight
+    }
 }
 
 enum StudioFormat: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -61,6 +64,9 @@ enum StudioFormat: String, Codable, CaseIterable, Identifiable, Sendable {
         case .landscape: CGSize(width: 1920, height: 1080)
         case .square: CGSize(width: 1080, height: 1080)
         }
+    }
+    var isProOnly: Bool {
+        self != .vertical
     }
 }
 
@@ -88,6 +94,9 @@ struct Trip: Codable, Identifiable, Equatable, Sendable {
     var distanceKM: Double {
         let points = mappedStops.compactMap(\.point)
         return zip(points, points.dropFirst()).reduce(0) { $0 + $1.0.distance(to: $1.1) }
+    }
+    static func isProDuration(_ seconds: Int) -> Bool {
+        seconds > 15
     }
     static var demo: Trip {
         Trip(title: "Europe · Summer Escape", stops: [

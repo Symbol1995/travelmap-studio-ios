@@ -22,6 +22,20 @@ final class ScreenshotUITests: XCTestCase {
         sleep(2)
         snap("\(language)_01_home")
 
+        if language == "en" {
+            let proBtn = app.buttons["proButton"]
+            XCTAssertTrue(proBtn.waitForExistence(timeout: 10), "Pro button did not appear")
+            proBtn.tap()
+            let restoreBtn = app.buttons["restorePurchasesButton"]
+            XCTAssertTrue(restoreBtn.waitForExistence(timeout: 15), "Paywall did not appear")
+            sleep(2)
+            snap("en_06_paywall")
+            let closeBtn = app.buttons["closePaywallButton"]
+            XCTAssertTrue(closeBtn.waitForExistence(timeout: 5), "Close paywall button did not appear")
+            closeBtn.tap()
+            XCTAssertTrue(sample.waitForExistence(timeout: 10), "Did not return to home screen")
+        }
+
         sample.tap()
         let title = app.textFields["tripTitleField"]
         XCTAssertTrue(title.waitForExistence(timeout: 20), "Trip editor did not appear")
