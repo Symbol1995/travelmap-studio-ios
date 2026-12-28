@@ -1,11 +1,9 @@
-TravelMap Studio is an on-device travel video creator for iPhone. It requires no account, login, subscription, ads, or network connection for the bundled demo, manual place editing and local video rendering. The system Photos picker may obtain selected originals through iCloud.
+1. 100% On-Device & No Login Required:
+TravelMap Studio runs completely on-device on iPhone with no user account, no login, no ads, and no tracking (NSPrivacyTracking = false). To test immediately, tap "Explore a sample trip" on the Home screen (a 4-stop European demo trip) or create a trip and add places manually or via the system Photos picker, then tap "Export HD video" to render and share a silent HD MP4 video.
 
-To review without using personal photos:
-1. Launch the app. Tap Explore a sample trip on the home screen (on a fresh install).
-2. The fictional Europe sample has four mapped stops: Paris, Lyon, Milan and Venice. Play the route preview. Change the style and export format/duration. You may edit or reorder stops.
-3. Tap Export HD video, read the review warning, and choose Continue to preview.
-4. Tap Render HD MP4. Wait for on-device encoding; play the exported video. Tap Share MP4 to bring up the native share sheet. The video is intentionally silent.
-5. For photo import, create a trip, tap Add photos, choose a photo via the system picker, and edit its place if GPS metadata is unavailable. At least two mapped stops are required to export. The app does not access the full library or collect data through its own servers.
-6. Saved trips can be removed via the trip context menu on the home screen. Original Photos library images are not deleted.
-
-The map is schematic and connects selected places with approximate straight segments, not turn-by-turn navigation or live location tracking. The optional endpoint rounding is not anonymization. Map source: Natural Earth public-domain data.
+2. Free Tier & Auto-Renewable Subscriptions (TravelMap Studio Pro):
+- Free tier: Midnight map style, 10 s and 15 s durations, and vertical 9:16 HD MP4 video export.
+- TravelMap Studio Pro (Subscription Group: "TravelMap Studio Pro") unlocks Postcard and Sunset map styles, 20 s and 30 s durations, and wide 16:9 and square 1:1 HD video exports:
+  * TravelMap Studio Pro Yearly (product ID: travelmap_pro_yearly) — yearly auto-renewable subscription with a 7-day free trial introductory offer for eligible subscribers.
+  * TravelMap Studio Pro Monthly (product ID: travelmap_pro_monthly) — monthly auto-renewable subscription.
+Both subscriptions can be purchased from the TravelMap Studio Pro paywall (tap "Go Pro" on the Home screen, tap any locked Pro style/format/duration in the Trip Editor, or open About > Upgrade to TravelMap Studio Pro). Previous purchases can be restored via "Restore Purchases" on both the Paywall and About screens. Privacy Policy and Apple Standard EULA links are displayed on the Paywall and About screens. Please test using a sandbox Apple ID.
