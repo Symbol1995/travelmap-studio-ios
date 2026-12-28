@@ -4,7 +4,7 @@ import StoreKit
 @MainActor
 struct PaywallView: View {
     @EnvironmentObject private var subscriptions: SubscriptionManager
-    @Environment(.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
     @State private var selectedID = SubscriptionManager.yearlyID
 
     private let accent = Color(red: 0.13, green: 0.49, blue: 0.46)
